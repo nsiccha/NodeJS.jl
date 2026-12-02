@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.2
+
+- Package npm 12.2.3 independently of Node 26.14.0, using the npm registry's verified release archive without changing shared Node artifacts.
+- Keep nested npm and npx commands on the selected pair, even when Node's bundled npm or an older system installation is on PATH.
+- Add a checksum-verifying npm artifact updater and preserve npm metadata when regenerating Node artifacts. Unsupported Node platforms retain the existing system-runtime fallback.
+
 ## 2.0.1
 
 - Bundle Node 26.14.0 with npm 11.21.3 using checksum-verified official distributions.

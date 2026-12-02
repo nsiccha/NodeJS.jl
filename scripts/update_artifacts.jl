@@ -24,6 +24,10 @@ output = joinpath(@__DIR__, "..", "Artifacts.toml")
 mktempdir() do work
     checksums = Dict(reverse(split(line)) for line in eachline(Downloads.download("$base/SHASUMS256.txt", joinpath(work, "SHASUMS256.txt"))))
     candidate = joinpath(work, "Artifacts.toml")
+    # Node and npm are released independently. Rebuild only the Node entries.
+    metadata = isfile(output) ? TOML.parsefile(output) : Dict{String,Any}()
+    delete!(metadata, "nodejs_app")
+    open(io -> TOML.print(io, metadata), candidate, "w")
     for (name, platform, extension) in platforms
         subdir = "node-v$version-$name"
         filename = "$subdir.$extension"

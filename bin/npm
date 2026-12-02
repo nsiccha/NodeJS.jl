@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "${NODEJS_NODE_EXECUTABLE:?Use NodeJS.npm_cmd() or nodejs_cmd()}" "${NODEJS_NPM_CLI:?Missing paired npm entry point}" "$@"

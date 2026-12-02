@@ -75,3 +75,10 @@ os = "windows"
     [[nodejs_app.download]]
     sha256 = "7bdfdfaad16289f086c5878fd7f30873ed1e7b79fc5eb546a738d79ed12d4de1"
     url = "https://github.com/nsiccha/NodeJS.jl/releases/download/node-v26.14.0/node-v26.14.0-win-arm64.tar.gz"
+
+[npm_cli]
+git-tree-sha1 = "00600a5e4d25544d37461f72c20051b1aed68f07"
+
+    [[npm_cli.download]]
+    sha256 = "fa0711dd513fa1386bbad3962a292cb813461cb57dedf07d6eb7efe76dffe897"
+    url = "https://registry.npmjs.org/npm/-/npm-12.2.3.tgz"

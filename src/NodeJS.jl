@@ -20,15 +20,23 @@ const nodejs_path = conditional_nodejs_load()
 
 const node_exe_name = Sys.iswindows() ? "node.exe" : "node"
 const node_executable_path = nodejs_path === nothing ? node_exe_name : Sys.iswindows() ? joinpath(nodejs_path, node_exe_name) : joinpath(nodejs_path, "bin", node_exe_name)
-const npm_executable_path = nodejs_path === nothing ? "npm" : Sys.iswindows() ? joinpath(nodejs_path, "node_modules", "npm", "bin", "npm-cli.js") : joinpath(nodejs_path, "lib", "node_modules", "npm", "bin", "npm-cli.js")
+const npm_path = joinpath(artifact"npm_cli", "package")
+const npm_executable_path = joinpath(npm_path, "bin", "npm-cli.js")
+const npx_executable_path = joinpath(npm_path, "bin", "npx-cli.js")
+const launcher_path = normpath(joinpath(@__DIR__, "..", "bin"))
 
-# npm lifecycle scripts and their child processes must use this distribution's
-# Node too, even if an older system Node appears earlier on the caller's PATH.
+# Select both executables for child processes too. Node's own bin directory
+# still contains its older npm, so our launchers must precede that directory.
 function node_environment(cmd::Cmd)
     nodejs_path === nothing && return cmd
     separator = Sys.iswindows() ? ';' : ':'
-    path = dirname(node_executable_path) * separator * get(ENV, "PATH", "")
-    return setenv(cmd, merge(ENV, Dict("PATH" => path)))
+    path = join((launcher_path, dirname(node_executable_path), get(ENV, "PATH", "")), separator)
+    return setenv(cmd, merge(ENV, Dict(
+        "PATH" => path,
+        "NODEJS_NODE_EXECUTABLE" => node_executable_path,
+        "NODEJS_NPM_CLI" => npm_executable_path,
+        "NODEJS_NPX_CLI" => npx_executable_path,
+    )))
 end
 
 """
@@ -39,7 +47,8 @@ function nodejs_cmd()
 end
 
 """
-Return the full path of the npm command.
+Return a command running the separately packaged npm with the selected Node.
+On platforms without a bundled Node artifact, preserve the system npm fallback.
 """
 function npm_cmd()
     if nodejs_path === nothing
