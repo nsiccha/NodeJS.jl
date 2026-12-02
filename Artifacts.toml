@@ -1,79 +1,77 @@
 [[nodejs_app]]
 arch = "x86_64"
-git-tree-sha1 = "9c278c61d6242d19deca58e582fc6a6f0a727de8"
+git-tree-sha1 = "cdd5665e3a8e498bf210756e406534934ef88f98"
 libc = "glibc"
 os = "linux"
 
     [[nodejs_app.download]]
-    sha256 = "fc383b80b866a56d99c405dcf3ab211cd0acdd53d6b54539d1507e2c2b9844b5"
-    url = "https://github.com/davidanthoff/NodeJSBuilder/releases/download/v18.16.0%2B0/NodeJS-18.16.0+0-x86_64-linux-gnu.tar.gz"
-[[nodejs_app]]
-arch = "armv7l"
-call_abi = "eabihf"
-git-tree-sha1 = "3b42737df880fea84d10da846bb55e3fe060451b"
-libc = "glibc"
-os = "linux"
-
-    [[nodejs_app.download]]
-    sha256 = "10972db5a400e543b5cced520a2c22fb14dd58c2ff5f2caac1e471270be8e73e"
-    url = "https://github.com/davidanthoff/NodeJSBuilder/releases/download/v18.16.0%2B0/NodeJS-18.16.0+0-armv7l-linux-gnueabihf.tar.gz"
-[[nodejs_app]]
-arch = "powerpc64le"
-git-tree-sha1 = "dadd6f7fc21de75589681d1b7fa3fc16a1ea1f6b"
-libc = "glibc"
-os = "linux"
-
-    [[nodejs_app.download]]
-    sha256 = "8487d0f21c8afe378d20d6620b5cd1717b272358d8485f13fec2ed5e13e10731"
-    url = "https://github.com/davidanthoff/NodeJSBuilder/releases/download/v18.16.0%2B0/NodeJS-18.16.0+0-powerpc64le-linux-gnu.tar.gz"
+    sha256 = "a7fa9204c3f21869de0e3e6658ad8fbd119ade99de373d5791c3b72a7f34341c"
+    url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64.tar.gz"
 [[nodejs_app]]
 arch = "x86_64"
-git-tree-sha1 = "9c278c61d6242d19deca58e582fc6a6f0a727de8"
+git-tree-sha1 = "8236acb9fe5e56ab1c221b4c044747e2dc7eddf8"
 libc = "musl"
 os = "linux"
 
     [[nodejs_app.download]]
-    sha256 = "9975f5cf5db1ef253aa1cc2c9c0d89e77157957ca9514e17eec613e62e3396da"
-    url = "https://github.com/davidanthoff/NodeJSBuilder/releases/download/v18.16.0%2B0/NodeJS-18.16.0+0-x86_64-linux-musl.tar.gz"
-[[nodejs_app]]
-arch = "armv7l"
-call_abi = "eabihf"
-git-tree-sha1 = "3b42737df880fea84d10da846bb55e3fe060451b"
-libc = "musl"
-os = "linux"
-
-    [[nodejs_app.download]]
-    sha256 = "775a410e4ffc07807a9fba1083072ce4f1d8d6f1031f3d0a7229b023bc14c3f6"
-    url = "https://github.com/davidanthoff/NodeJSBuilder/releases/download/v18.16.0%2B0/NodeJS-18.16.0+0-armv7l-linux-musleabihf.tar.gz"
-[[nodejs_app]]
-arch = "x86_64"
-git-tree-sha1 = "ec20cc6a0357122187307d46d3c0936393304795"
-os = "macos"
-
-    [[nodejs_app.download]]
-    sha256 = "7291a40884a395057e0374f6ba238ee5360c620e1ee36753ffc8be157cac9021"
-    url = "https://github.com/davidanthoff/NodeJSBuilder/releases/download/v18.16.0%2B0/NodeJS-18.16.0+0-x86_64-apple-darwin14.tar.gz"
+    sha256 = "aa2362a7060d38d68e42eec92b6044117a447b1435053d0d7a732584520fc75f"
+    url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64-musl.tar.gz"
 [[nodejs_app]]
 arch = "aarch64"
-git-tree-sha1 = "ec20cc6a0357122187307d46d3c0936393304795"
+git-tree-sha1 = "1dc4d6c77b933f8a84be1ff610596ef618724ad0"
+libc = "glibc"
+os = "linux"
+
+    [[nodejs_app.download]]
+    sha256 = "206121672327663b8b41d73a3a72bd412f4e5d336aad55cbdb3abe4af06787c7"
+    url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-arm64.tar.gz"
+[[nodejs_app]]
+arch = "powerpc64le"
+git-tree-sha1 = "97d023c481062af07d8529cf1328fb5d8fef460f"
+libc = "glibc"
+os = "linux"
+
+    [[nodejs_app.download]]
+    sha256 = "d8a0b718e1fed995d7d66c5c0e468af9bec83cbfa03ad65892428d70b37671e9"
+    url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-ppc64le.tar.gz"
+[[nodejs_app]]
+arch = "s390x"
+git-tree-sha1 = "be3d8e9fd8c59870aaedd16ccc559d372119aa77"
+libc = "glibc"
+os = "linux"
+
+    [[nodejs_app.download]]
+    sha256 = "d15449aeae6a805e535991bce7a833dce77b19a718a2f049626ea44aba790b70"
+    url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-s390x.tar.gz"
+[[nodejs_app]]
+arch = "x86_64"
+git-tree-sha1 = "1ab8942332b1cbc93d27e320e7b46c24fea46ec5"
 os = "macos"
 
     [[nodejs_app.download]]
-    sha256 = "16a2c64c86441cbda737700649398ce9717d53279adabfd76ffc1e832b1e0844"
-    url = "https://github.com/davidanthoff/NodeJSBuilder/releases/download/v18.16.0%2B0/NodeJS-18.16.0+0-aarch64-apple-darwin14.tar.gz"
+    sha256 = "beb83702da2b17cef03a9b714ece776ccdc4cc424c21d6403e4f5d12d9a74ce8"
+    url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-x64.tar.gz"
 [[nodejs_app]]
-arch = "i686"
-git-tree-sha1 = "ae40ec822f0b29ca9d32e97969cbf8975e0642b2"
-os = "windows"
+arch = "aarch64"
+git-tree-sha1 = "d0a26856f23dca0c060773be41523344c7acdaad"
+os = "macos"
 
     [[nodejs_app.download]]
-    sha256 = "19d073d6225a446734c614381d8566a7781c1196f64f9904b2208b7d074aca87"
-    url = "https://github.com/davidanthoff/NodeJSBuilder/releases/download/v18.16.0%2B0/NodeJS-18.16.0+0-i686-w64-mingw32.tar.gz"
+    sha256 = "1c65aaa7d4f1a86e3448f09c536ea45f6e23e2ef472390eee080e9a8deb9a1fe"
+    url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-arm64.tar.gz"
 [[nodejs_app]]
 arch = "x86_64"
-git-tree-sha1 = "926ad314605433096abebe5aca612ffbee1347b8"
+git-tree-sha1 = "9fa22b0a96ef25afbbc2fe0a753f69f3e97b3b3b"
 os = "windows"
 
     [[nodejs_app.download]]
-    sha256 = "c59705957770f721c3b0009afac337bf0c275a8705b4b1a3969f79e947a53afe"
-    url = "https://github.com/davidanthoff/NodeJSBuilder/releases/download/v18.16.0%2B0/NodeJS-18.16.0+0-x86_64-w64-mingw32.tar.gz"
+    sha256 = "2cbb524a020dd84b5a4609d0487ae60421ac1c67c7a57e8be8f0af4b4eb60f9b"
+    url = "https://github.com/nsiccha/NodeJS.jl/releases/download/node-v26.14.0/node-v26.14.0-win-x64.tar.gz"
+[[nodejs_app]]
+arch = "aarch64"
+git-tree-sha1 = "32bd7eb6d7c15fac895b6ae16652dd03e40435cf"
+os = "windows"
+
+    [[nodejs_app.download]]
+    sha256 = "7bdfdfaad16289f086c5878fd7f30873ed1e7b79fc5eb546a738d79ed12d4de1"
+    url = "https://github.com/nsiccha/NodeJS.jl/releases/download/node-v26.14.0/node-v26.14.0-win-arm64.tar.gz"
