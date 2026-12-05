@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "line": {
+    "repo": "nsiccha/NodeJS.jl",
+    "ref": "dogfood",
+    "sha": "0d6d10698fac72c61f7094bfbe4b65f67330d84c"
+  },
+  "upstream": {
+    "repo": "davidanthoff/NodeJS.jl",
+    "ref": "master",
+    "sha": "75eb2b93a883d31245f589f82d632cc8c203e63c"
+  },
+  "prepared_at": "2026-12-05T14:28:33Z",
+  "problems": [
+    {
+      "id": "node26-runtime",
+      "role": "fix",
+      "title": "Bundle Node 26 and keep npm scripts on the bundled Node",
+      "summary": "NodeJS.jl bundles Node 18.16.0, which is past its end of life, and runs npm without putting the bundled node first on PATH, so npm lifecycle scripts can start an older system Node. Version 2.0.1 bundles Node 26.14.0 from checksum-verified official distributions for nine platforms, adds a reproducible artifact generator and runs commands with the bundled bin directory first on PATH. Node 26 has no 32-bit Windows or ARMv7 build; those platforms keep the system-Node fallback.",
+      "repairs": [],
+      "upstream_refs": [],
+      "draft": null,
+      "fix": {
+        "branch": "dogfood",
+        "commits": [
+          {
+            "sha": "4a4e114422587ae10bd301c019ed59cdb446397c",
+            "title": "Bundle Node 26 and preserve the paired runtime in npm scripts",
+            "original": [
+              "4a4e114422587ae10bd301c019ed59cdb446397c"
+            ]
+          }
+        ],
+        "why_together": "One commit: artifacts, generator, PATH handling, tests and changelog for 2.0.1. fix/node26-runtime points at it."
+      },
+      "depends_on": [],
+      "requires": [
+        {
+          "name": "Windows Node 26.14.0 archives",
+          "repo": "nsiccha/NodeJS.jl",
+          "why": "Artifacts.toml downloads the Windows distributions, repacked as tar.gz for Julia's artifact installer, from the fork's release node-v26.14.0."
+        }
+      ],
+      "validation": [
+        {
+          "base": "75eb2b93a883d31245f589f82d632cc8c203e63c",
+          "tests": [
+            "test/runtests.jl (complete)"
+          ],
+          "result": "passed",
+          "detail": "Pkg.test(): 9 of 9 checks passed. Linux x86-64 only; other platforms' archives were not run. Tested dogfood commit 0d6d10698fac72c61f7094bfbe4b65f67330d84c.",
+          "julia": "1.10.12"
+        },
+        {
+          "base": "75eb2b93a883d31245f589f82d632cc8c203e63c",
+          "tests": [
+            "DocumenterVitepress.jl test/runtests.jl (complete)"
+          ],
+          "result": "passed",
+          "detail": "DocumenterVitepress.jl's published dogfood 43715185 with NodeJS 2.0.2 from this commit: 218 of 218 checks in 18 top-level test sets passed, including clean npm installs and VitePress builds through npm_cmd(). Tested dogfood commit 0d6d10698fac72c61f7094bfbe4b65f67330d84c.",
+          "julia": "1.10.12"
+        }
+      ]
+    },
+    {
+      "id": "current-npm",
+      "role": "fix",
+      "title": "Package current npm separately and keep nested npm and npx on the same pair",
+      "summary": "Node 26.14.0 ships npm 11.21.3, and Node's bin directory puts that npm ahead of any other on PATH. Version 2.0.2 packages npm 12.2.3 as its own checksum-verified artifact from the npm registry, runs npm_cmd() with it, and puts npm and npx launchers ahead of Node's bin directory, so nested npm and npx commands in scripts run the same Node and npm pair.",
+      "repairs": [],
+      "upstream_refs": [],
+      "draft": null,
+      "fix": {
+        "branch": "dogfood",
+        "commits": [
+          {
+            "sha": "0d6d10698fac72c61f7094bfbe4b65f67330d84c",
+            "title": "Package current npm separately and pair nested npm and npx commands",
+            "original": [
+              "0d6d10698fac72c61f7094bfbe4b65f67330d84c"
+            ]
+          }
+        ],
+        "why_together": "One commit: the npm artifact and its updater, launchers, tests and changelog for 2.0.2. fix/current-npm points at it."
+      },
+      "depends_on": [
+        "node26-runtime"
+      ],
+      "requires": [],
+      "validation": [
+        {
+          "base": "75eb2b93a883d31245f589f82d632cc8c203e63c",
+          "tests": [
+            "test/runtests.jl (complete)"
+          ],
+          "result": "passed",
+          "detail": "Pkg.test(): 9 of 9 checks passed. Linux x86-64 only; other platforms' archives were not run. Tested dogfood commit 0d6d10698fac72c61f7094bfbe4b65f67330d84c.",
+          "julia": "1.10.12"
+        },
+        {
+          "base": "75eb2b93a883d31245f589f82d632cc8c203e63c",
+          "tests": [
+            "DocumenterVitepress.jl test/runtests.jl (complete)"
+          ],
+          "result": "passed",
+          "detail": "DocumenterVitepress.jl's published dogfood 43715185 with NodeJS 2.0.2 from this commit: 218 of 218 checks in 18 top-level test sets passed, including clean npm installs and VitePress builds through npm_cmd(). Tested dogfood commit 0d6d10698fac72c61f7094bfbe4b65f67330d84c.",
+          "julia": "1.10.12"
+        }
+      ]
+    }
+  ]
+}
