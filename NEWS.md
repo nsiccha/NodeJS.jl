@@ -1,3 +1,6 @@
+# NodeJS.jl v2.0.1 Release Notes
+* npm scripts now run with the bundled Node, also when another `node` comes first on `PATH`
+
 # NodeJS.jl v2.0.0 Release Notes
 * Update to Node 18.16.0
 
