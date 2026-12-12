@@ -10,7 +10,7 @@
     "ref": "master",
     "sha": "75eb2b93a883d31245f589f82d632cc8c203e63c"
   },
-  "prepared_at": "2026-12-05T14:28:33Z",
+  "prepared_at": "2026-12-12T19:44:11Z",
   "problems": [
     {
       "id": "node26-runtime",
@@ -18,8 +18,17 @@
       "title": "Bundle Node 26 and keep npm scripts on the bundled Node",
       "summary": "NodeJS.jl bundles Node 18.16.0, which is past its end of life, and runs npm without putting the bundled node first on PATH, so npm lifecycle scripts can start an older system Node. Version 2.0.1 bundles Node 26.14.0 from checksum-verified official distributions for nine platforms, adds a reproducible artifact generator and runs commands with the bundled bin directory first on PATH. Node 26 has no 32-bit Windows or ARMv7 build; those platforms keep the system-Node fallback.",
       "repairs": [],
-      "upstream_refs": [],
-      "draft": null,
+      "upstream_refs": [
+        {
+          "url": "https://github.com/davidanthoff/NodeJS.jl/issues/58",
+          "relation": "related"
+        }
+      ],
+      "draft": {
+        "title": "npm scripts run the `node` from PATH instead of the bundled one, and the bundled Node 18.16.0 is past end-of-life",
+        "body": "We use NodeJS.jl to run npm-based builds from Julia and found two things. Both were measured with the registered v2.0.0 on Linux x86_64 with Julia 1.10.12; `master` (75eb2b93a883d31245f589f82d632cc8c203e63c) has the same `src/` and `Artifacts.toml`.\n\n## 1. npm scripts run whichever `node` is first on `PATH`\n\n`npm_cmd()` starts npm with the bundled Node, but the bundled `bin` directory is not on `PATH` for the processes npm starts. A `package.json` script that calls `node` therefore gets the caller's `node`, or none at all, instead of the one this package installed.\n\n```julia\nusing NodeJS\n\nmktempdir() do dir\n    # a stand-in for \"some other node earlier on PATH\"\n    fakebin = mkpath(joinpath(dir, \"fakebin\"))\n    fake = joinpath(fakebin, \"node\")\n    write(fake, \"#!/bin/sh\\necho WRONG_NODE\\nexit 99\\n\")\n    chmod(fake, 0o755)\n\n    write(joinpath(dir, \"package.json\"), \"\"\"{\"scripts\": {\"probe\": \"node probe.cjs\"}}\"\"\")\n    write(joinpath(dir, \"probe.cjs\"), \"console.log(process.version)\")\n\n    withenv(\"PATH\" => fakebin * \":\" * ENV[\"PATH\"]) do\n        cd(dir) do\n            run(`$(nodejs_cmd()) --version`)          # v18.16.0, the bundled one\n            run(`$(npm_cmd()) run --silent probe`)    # expected v18.16.0 as well\n        end\n    end\nend\n```\n\nOutput:\n\n```\nv18.16.0\nWRONG_NODE\nERROR: LoadError: failed process: Process(`…/bin/node …/bin/npm run --silent probe`, ProcessExited(99)) [99]\n```\n\nThe second line should be `v18.16.0` as well. Any install or build script that spawns `node` is affected in the same way, so the result depends on what the machine happens to have installed.\n\nWhat fixed it for us is giving the returned commands their own environment, with the bundled directory prepended to `PATH` (`setenv` on the `Cmd`, so the caller's `ENV` is not touched): [`node_environment` in our branch](https://github.com/nsiccha/NodeJS.jl/blob/4a4e114422587ae10bd301c019ed59cdb446397c/src/NodeJS.jl#L25-L32). With that commit the script above prints the bundled version twice.\n\n## 2. The bundled Node 18.16.0 is past end-of-life\n\n`nodejs_cmd()` gives v18.16.0 with npm 9.5.1. Node 18 reached end-of-life on 2025-04-30 ([release schedule](https://github.com/nodejs/Release#release-schedule)), and current tooling has stopped running on it. Vite 8, for example, declares `engines.node` as `^20.19.0 || >=22.12.0`, and `vite build` (8.4.2) with the bundled Node fails at import:\n\n```\nSyntaxError: The requested module 'node:util' does not provide an export named 'styleText'\n```\n\nWe have read #58, so we are not assuming an update is wanted here: the `NodeJS_*_jll` packages are the preferred route, and this package stays for the x64-Node-on-Apple-Silicon case. In case it is useful anyway, [the same commit](https://github.com/nsiccha/NodeJS.jl/commit/4a4e114422587ae10bd301c019ed59cdb446397c) bundles Node 26.14.0 (npm 11.21.3) directly from the nodejs.org archives, with a small script that checks every archive against `SHASUMS256.txt`. Four things about it that you would want to know first:\n\n- **Apple Silicon gets the native arm64 build.** Today the macOS `aarch64` entry in `Artifacts.toml` has the same `git-tree-sha1` as the `x86_64` one, so it is the x64 binary, which per #58 is on purpose for Vega.jl and VegaLite.jl. If they still need that, this entry has to stay x64.\n- **32-bit Windows and ARMv7 Linux lose their artifact.** Node 26 has no official builds for them, so they fall back to a `node` from `PATH`. Linux aarch64, Linux s390x and Windows arm64 are added.\n- **The Windows archives need a home.** nodejs.org publishes Windows builds as zip only and Julia artifacts need tarballs, so the two Windows archives are repacked and currently sit in a release on our fork. Upstream would host them itself, as NodeJSBuilder does now.\n- **Only Linux x86_64 was run** (the package tests and the script from section 1). The other eight archives were checksum-verified but not executed.\n\nIf it is welcome, we can open a small draft pull request for section 1 on its own. For section 2 we would only open one if you want the update at all.\n\n*Written with Claude Code (Fable 5.2), which also ran the measurements above.*\n",
+        "prepared_at": "2026-12-08T17:18:12Z"
+      },
       "fix": {
         "branch": "dogfood",
         "commits": [
