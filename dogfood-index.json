@@ -3,14 +3,14 @@
   "line": {
     "repo": "nsiccha/NodeJS.jl",
     "ref": "dogfood",
-    "sha": "0d6d10698fac72c61f7094bfbe4b65f67330d84c"
+    "sha": "3794bec58eae96ea86d2d47860def127db07549f"
   },
   "upstream": {
     "repo": "davidanthoff/NodeJS.jl",
     "ref": "master",
     "sha": "75eb2b93a883d31245f589f82d632cc8c203e63c"
   },
-  "prepared_at": "2026-12-12T19:44:11Z",
+  "prepared_at": "2026-12-25T22:43:49Z",
   "problems": [
     {
       "id": "node26-runtime",
@@ -114,6 +114,69 @@
           "result": "passed",
           "detail": "DocumenterVitepress.jl's published dogfood 43715185 with NodeJS 2.0.2 from this commit: 218 of 218 checks in 18 top-level test sets passed, including clean npm installs and VitePress builds through npm_cmd(). Tested dogfood commit 0d6d10698fac72c61f7094bfbe4b65f67330d84c.",
           "julia": "1.10.12"
+        }
+      ]
+    },
+    {
+      "id": "windows-node-executable",
+      "role": "fix",
+      "title": "Mark node.exe as executable in our Windows archives",
+      "summary": "With versions 2.0.1 and 2.0.2 of this branch, node.exe cannot be started on Windows: it fails with `permission denied (EACCES)`, seen with Julia 1.10.14, 1.13.5 and 1.14.0-rc1. nodejs.org publishes Windows builds as zip files, and repacking them as tarballs lost the executable mark, which Julia's artifact installer applies on Windows too. Version 2.0.3 uses new archives with the same contents and that mark, and the artifact generator now sets and checks it. The registered 2.0.0 is not affected.",
+      "repairs": [],
+      "upstream_refs": [],
+      "draft": null,
+      "fix": {
+        "branch": "dogfood",
+        "commits": [
+          {
+            "sha": "3794bec58eae96ea86d2d47860def127db07549f",
+            "title": "Mark node.exe as executable in the Windows archives",
+            "original": [
+              "3794bec58eae96ea86d2d47860def127db07549f"
+            ]
+          }
+        ],
+        "why_together": "One commit: the two archive entries, their generator and the changelog for 2.0.3."
+      },
+      "depends_on": [
+        "node26-runtime"
+      ],
+      "requires": [
+        {
+          "name": "Windows Node 26.14.0 archives with node.exe marked as executable",
+          "repo": "nsiccha/NodeJS.jl",
+          "why": "Artifacts.toml downloads them from the fork's release node-v26.14.0-1."
+        }
+      ],
+      "validation": [
+        {
+          "base": "75eb2b93a883d31245f589f82d632cc8c203e63c",
+          "tests": [
+            "test/runtests.jl (complete)"
+          ],
+          "result": "passed",
+          "julia": "1.10.12",
+          "detail": "9 of 9 checks passed on Linux x86-64. Tested dogfood commit 3794bec58eae96ea86d2d47860def127db07549f."
+        },
+        {
+          "base": "75eb2b93a883d31245f589f82d632cc8c203e63c",
+          "tests": [
+            "Installation of both Windows archives with Julia's artifact installer"
+          ],
+          "result": "passed",
+          "julia": "1.10.12",
+          "detail": "Run on Linux: node.exe is executable after installing the new x86-64 and arm64 archives, and is not after installing the previous ones. File names and contents are the same in both; only the permissions of node.exe and six .cmd scripts per archive differ. Tested dogfood commit 3794bec58eae96ea86d2d47860def127db07549f."
+        },
+        {
+          "base": "75eb2b93a883d31245f589f82d632cc8c203e63c",
+          "tests": [
+            "Start node.exe on Windows from the 2.0.2 archive and from a copy with the mark",
+            "test/runtests.jl (complete)"
+          ],
+          "result": "passed",
+          "julia": "1.10.14",
+          "evidence": "https://github.com/nsiccha/DocsFits.jl/actions/runs/51856428795",
+          "detail": "Windows x86-64, also with Julia 1.13.5 and 1.14.0-rc1: the 2.0.2 archive fails with EACCES, the marked copy starts as v26.14.0, and 8 of 8 checks then pass. Julia's installer verified that the copy has the content hash of the new archive (a6eec8bda699c8e3cd047058643f731be84c319b). Tested dogfood commit 0d6d10698fac72c61f7094bfbe4b65f67330d84c with that copy; package source and tests are the same in 3794bec58eae96ea86d2d47860def127db07549f. Windows on ARM was not tested."
         }
       ]
     }
