@@ -1,12 +1,16 @@
 # Regenerate from Node's official distributions. Unix tarballs are used directly;
 # Windows zip files are repacked as tarballs for Julia's artifact downloader.
-# Run with Julia 1.10+: julia scripts/update_artifacts.jl 26.14.0 OUTPUT_DIR
-# Publish the two generated Windows tarballs to the release named below.
+# Run with Julia 1.10+: julia scripts/update_artifacts.jl 26.14.0 OUTPUT_DIR [RELEASE]
+# Publish the two generated Windows tarballs to the release RELEASE, by default
+# node-v26.14.0. A published file never changes: to package the same Node version
+# again, name a new release. The file names stay, because src/NodeJS.jl derives
+# Node's folder from them.
 using Downloads, SHA, TOML
 using Pkg.Artifacts, Pkg.BinaryPlatforms
 import Pkg.PlatformEngines: unpack, exe7z
 
 version, output_dir = ARGS
+release = get(ARGS, 3, "node-v$version")
 mkpath(output_dir)
 base = "https://nodejs.org/dist/v$version"
 platforms = [
@@ -45,12 +49,20 @@ mktempdir() do work
             isdir(joinpath(dir, subdir)) || error("Missing distribution directory: $subdir")
             executable = Sys.iswindows(platform) ? joinpath(subdir, "node.exe") : joinpath(subdir, "bin", "node")
             isfile(joinpath(dir, executable)) || error("Missing Node executable: $executable")
+            # Zip files have no Unix permissions, but tarballs do. Julia applies them
+            # on Windows too, where a program that is not executable cannot be started.
+            if extension == "zip"
+                for (root, _, files) in walkdir(dir), file in files
+                    endswith(file, r"\.(exe|cmd)") && chmod(joinpath(root, file), 0o755)
+                end
+            end
+            uperm(joinpath(dir, executable)) & 0x01 == 0x01 || error("Not marked as executable: $executable")
         end
         if extension == "zip"
             filename = "$subdir.tar.gz"
             tarball = joinpath(output_dir, filename)
             expected = archive_artifact(hash, tarball)
-            url = "https://github.com/nsiccha/NodeJS.jl/releases/download/node-v$version/$filename"
+            url = "https://github.com/nsiccha/NodeJS.jl/releases/download/$release/$filename"
         end
         bind_artifact!(candidate, "nodejs_app", hash; platform, download_info=[(url, expected)])
         println("Verified $filename: $hash")

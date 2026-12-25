@@ -61,20 +61,20 @@ os = "macos"
     url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-arm64.tar.gz"
 [[nodejs_app]]
 arch = "x86_64"
-git-tree-sha1 = "9fa22b0a96ef25afbbc2fe0a753f69f3e97b3b3b"
+git-tree-sha1 = "a6eec8bda699c8e3cd047058643f731be84c319b"
 os = "windows"
 
     [[nodejs_app.download]]
-    sha256 = "2cbb524a020dd84b5a4609d0487ae60421ac1c67c7a57e8be8f0af4b4eb60f9b"
-    url = "https://github.com/nsiccha/NodeJS.jl/releases/download/node-v26.14.0/node-v26.14.0-win-x64.tar.gz"
+    sha256 = "779f23b3e9cd58bf83086080e6e07baddc17be790bfbd6f964d320777444ebd1"
+    url = "https://github.com/nsiccha/NodeJS.jl/releases/download/node-v26.14.0-1/node-v26.14.0-win-x64.tar.gz"
 [[nodejs_app]]
 arch = "aarch64"
-git-tree-sha1 = "32bd7eb6d7c15fac895b6ae16652dd03e40435cf"
+git-tree-sha1 = "a2bd77b0282c97119e4382d0b8a685e4eea6a2aa"
 os = "windows"
 
     [[nodejs_app.download]]
-    sha256 = "7bdfdfaad16289f086c5878fd7f30873ed1e7b79fc5eb546a738d79ed12d4de1"
-    url = "https://github.com/nsiccha/NodeJS.jl/releases/download/node-v26.14.0/node-v26.14.0-win-arm64.tar.gz"
+    sha256 = "cebe3c877690321a82964154ea3b29ac09249ef12ccf274b4808b49be989c180"
+    url = "https://github.com/nsiccha/NodeJS.jl/releases/download/node-v26.14.0-1/node-v26.14.0-win-arm64.tar.gz"
 
 [npm_cli]
 git-tree-sha1 = "00600a5e4d25544d37461f72c20051b1aed68f07"

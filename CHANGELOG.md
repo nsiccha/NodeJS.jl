@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.3
+
+- Make the bundled Node 26.14.0 start on Windows. Our repacked Windows archives did not mark `node.exe` and its `.cmd` scripts as executable, so every command failed there with `permission denied (EACCES)`. The new archives have the same contents with that mark. The artifact updater sets it, and stops when any platform's Node lacks it.
+
 ## 2.0.2
 
 - Package npm 12.2.3 independently of Node 26.14.0, using the npm registry's verified release archive without changing shared Node artifacts.
